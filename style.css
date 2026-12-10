@@ -1,0 +1,241 @@
+@font-face {
+  font-family: 'Grenze Gotisch';
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/grenze-gotisch-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/alegreya-sans-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/alegreya-sans-700.woff2') format('woff2');
+}
+
+:root {
+  --bg: #0d1409;
+  --bg-2: #141d0f;
+  --moss: #6d8a4a;
+  --moss-light: #9ab88a;
+  --text: #ece2c8;
+  --dim: #a8b090;
+  --gold: #ffd84a;
+  --gold-deep: #c8a060;
+  --bark: #5a4424;
+  --red: #ff6a5a;
+  --title: 'Grenze Gotisch', Georgia, serif;
+  --body: 'Alegreya Sans', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, #1d2c16 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 15% 100%, #18230f 0%, transparent 70%),
+    var(--bg);
+  color: var(--text);
+  font: 400 19px/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--gold); }
+a:hover { color: #fff1a8; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip { position: absolute; left: -999px; top: 0; background: var(--gold); color: #2a2214; padding: 8px 14px; z-index: 10; }
+.skip:focus { left: 8px; top: 8px; }
+
+main { width: min(100% - 32px, 920px); margin: 0 auto; }
+
+/* ---------- header */
+.hero { text-align: center; padding: 22px 16px 6px; }
+.title {
+  margin: 0;
+  font: 600 clamp(46px, 7.5vw, 80px)/0.95 var(--title);
+  color: var(--gold);
+  letter-spacing: 0.01em;
+  text-shadow: 0 3px 0 #6a4a10, 0 10px 30px rgba(255, 200, 60, 0.18);
+}
+.tagline { margin: 10px 0 0; color: var(--moss-light); font-size: clamp(16px, 2.2vw, 20px); }
+
+/* ---------- game frame (carved gold, with a dark outer edge) */
+/* Small enough that the store buttons fit on the first screen. */
+.frame-wrap { position: relative; margin: 16px auto 0; width: min(100%, max(560px, calc((100svh - 290px) * 16 / 9))); }
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #12180f;
+  border: 5px solid var(--gold-deep);
+  outline: 3px solid var(--bark);
+  outline-offset: 4px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 10px #0a0f07, 0 30px 80px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+.frame::before, .frame::after {
+  /* little brass corner studs */
+  content: ''; position: absolute; width: 10px; height: 10px; background: var(--gold); z-index: 2;
+  box-shadow: calc(100cqw - 10px) 0 0 var(--gold);
+  pointer-events: none;
+}
+.frame { container-type: inline-size; }
+.frame::before { top: 0; left: 0; }
+.frame::after { bottom: 0; left: 0; }
+.frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+
+.poster {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer;
+  background: #000; color: inherit; font: inherit;
+}
+.poster img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.55) saturate(0.9); transition: filter 0.25s; }
+.poster:hover img, .poster:focus-visible img { filter: brightness(0.7) saturate(1); }
+.poster-cta { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.play-btn {
+  font: 600 clamp(24px, 4vw, 38px)/1 var(--title);
+  color: #2a2214; background: var(--gold);
+  padding: 14px 30px 12px; border-radius: 6px;
+  box-shadow: 0 5px 0 #8a6a1a, 0 12px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.12s;
+}
+.poster:hover .play-btn { transform: translateY(-2px); }
+.poster:active .play-btn { transform: translateY(2px); box-shadow: 0 2px 0 #8a6a1a; }
+.poster-note { color: #e8efd8; font-size: 15px; text-shadow: 0 1px 3px #000; padding: 0 12px; text-align: center; }
+
+.fullscreen {
+  position: absolute; right: 0; top: calc(100% + 16px);
+  background: none; border: 1px solid var(--moss); color: var(--dim); font: 400 14px var(--body);
+  padding: 4px 12px; border-radius: 4px; cursor: pointer;
+}
+.fullscreen:hover { color: var(--text); border-color: var(--moss-light); }
+
+/* ---------- store buttons */
+.stores { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+.store {
+  display: flex; align-items: center; gap: 12px;
+  min-width: 220px; padding: 10px 18px; border-radius: 10px;
+  text-decoration: none; line-height: 1.1;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.store:hover { transform: translateY(-2px); }
+.store svg { width: 32px; height: 32px; fill: currentColor; flex: none; }
+.store span { display: flex; flex-direction: column; font: 700 21px var(--body); }
+.store small { font: 400 13px var(--body); opacity: 0.8; }
+.store .price { font-weight: 700; margin-top: 2px; font-size: 16px; color: var(--gold); }
+.store.steam { background: #1b2838; color: #c7d5e0; box-shadow: 0 0 0 1px #2a475e; }
+.store.steam:hover { color: #fff; box-shadow: 0 0 0 1px #66c0f4; }
+.store.apple { background: #000; color: #f5f5f7; box-shadow: 0 0 0 1px #555; }
+.store.apple:hover { color: #fff; box-shadow: 0 0 0 1px #aaa; }
+.stores-note { text-align: center; color: var(--dim); font-size: 15px; margin: 12px 0 0; }
+
+/* ---------- sections */
+section { padding: 64px 0 0; }
+h2 { font: 600 clamp(30px, 4.5vw, 44px)/1.1 var(--title); color: var(--gold); margin: 0 0 14px; text-align: center; }
+.lede { max-width: 680px; margin: 0 auto; text-align: center; color: var(--text); }
+
+.clip { margin: 32px 0 0; }
+.clip video {
+  width: 100%; height: auto; display: block; background: #000;
+  border: 3px solid var(--moss); border-radius: 4px;
+}
+.clip figcaption { color: var(--dim); font-size: 15px; text-align: center; margin-top: 8px; }
+
+.features { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.features li {
+  background: var(--bg-2); border: 1px solid #26351c; border-left: 4px solid var(--moss);
+  padding: 14px 16px; font-size: 17px; color: var(--dim);
+}
+.features strong { display: block; color: var(--text); font-size: 18px; }
+
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gallery a { display: block; border: 2px solid #2c3b22; border-radius: 3px; overflow: hidden; }
+.gallery a:hover { border-color: var(--gold-deep); }
+.gallery img { width: 100%; height: auto; display: block; transition: transform 0.3s; }
+.gallery a:hover img { transform: scale(1.03); }
+
+.notify { text-align: center; }
+.notify p { color: var(--dim); margin: 0 0 16px; }
+.notify-form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.notify-form input {
+  width: min(100%, 340px); padding: 12px 14px; border-radius: 6px;
+  border: 2px solid var(--moss); background: #0a0f07; color: var(--text); font: 400 18px var(--body);
+}
+.notify-form input::placeholder { color: #6c7560; }
+.notify-form button {
+  padding: 12px 22px; border-radius: 6px; border: 0; cursor: pointer;
+  background: var(--gold); color: #2a2214; font: 700 18px var(--body);
+  box-shadow: 0 4px 0 #8a6a1a;
+}
+.notify-form button:active { transform: translateY(2px); box-shadow: 0 2px 0 #8a6a1a; }
+.form-msg { min-height: 1.5em; margin-top: 12px !important; color: var(--moss-light) !important; }
+.form-msg.error { color: var(--red) !important; }
+
+.faq details { border-bottom: 1px solid #26351c; padding: 4px 0; max-width: 760px; margin: 0 auto; }
+.faq summary { cursor: pointer; padding: 12px 4px; font-weight: 700; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: '+'; display: inline-block; width: 1.4em; color: var(--gold); font-weight: 700; }
+.faq details[open] summary::before { content: '−'; }
+.faq details p { margin: 0 0 14px 1.4em; color: var(--dim); }
+
+.footer { margin-top: 80px; padding: 34px 16px 40px; text-align: center; border-top: 1px solid #1f2c17; color: var(--dim); font-size: 16px; }
+.footer p { margin: 4px 0; }
+.footer-title { font: 600 28px var(--title); color: var(--gold); }
+.footer .fine { font-size: 13px; color: #6c7560; max-width: 640px; margin: 14px auto 0; }
+
+/* "Turn your phone sideways": only on a phone held upright, once the game is running. */
+.turn { display: none; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .frame.playing .turn {
+    position: absolute; inset: 0; z-index: 3;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+    background: rgba(13, 20, 9, 0.97); color: var(--gold);
+    font: 600 30px/1.1 var(--title); text-align: center; padding: 24px;
+  }
+  .turn-phone {
+    width: 46px; height: 78px; border: 4px solid var(--gold); border-radius: 9px;
+    animation: turn 2.2s ease-in-out infinite;
+  }
+}
+@keyframes turn { 0%, 25% { transform: rotate(0); } 55%, 85% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .turn-phone { animation: none; transform: rotate(-90deg); } }
+
+/* Phone turned sideways: the game takes the whole screen; the store buttons sit under it. */
+@media (max-height: 520px) and (orientation: landscape) {
+  main { width: 100%; }
+  .frame-wrap { width: 100%; }
+  .frame { aspect-ratio: auto; height: 100svh; border: 0; outline: 0; box-shadow: none; border-radius: 0; }
+  .frame::before, .frame::after { display: none; }
+  .fullscreen { display: none; }
+}
+
+/* ---------- phones: the game window fills the screen, store buttons right under it */
+@media (max-width: 700px) {
+  body { font-size: 17px; }
+  .hero { padding: 18px 12px 8px; }
+  main { width: 100%; }
+  .play { padding: 0; }
+  .frame-wrap { width: 100%; }
+  .frame {
+    aspect-ratio: auto;
+    height: 100svh; /* fills the screen (with the title scrolled away) */
+    border-width: 3px; outline: 0; box-shadow: none; border-radius: 0;
+  }
+  .frame.playing { height: 100svh; }
+  .fullscreen { display: none; }
+  .stores { margin: 18px 16px 0; }
+  .store { flex: 1 1 100%; justify-content: center; }
+  section:not(.play) { padding: 48px 16px 0; }
+  .gallery { grid-template-columns: 1fr; }
+}

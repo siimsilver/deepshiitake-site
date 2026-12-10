@@ -1,0 +1,19 @@
+# Deep Shiitake
+
+> Deep Shiitake is a small pixel-art survival roguelite (a survivors-like, also called bullet heaven) about a mushroom with a sword. It is coming soon to Steam (Windows, Steam Deck) and the App Store (iPhone, iPad). Website: https://www.deepshiitake.com/
+
+## Facts
+
+- Genre: survival roguelite, survivors-like, action. Single player.
+- You move; weapons fire on their own; each level up you pick one of three upgrades. Runs last about three minutes, then a boss arrives.
+- Content: 5 maps (one hidden), 8 playable mushrooms, 24 weapons with 12 evolutions, curse levels 1 to 10, relics, a shop of permanent upgrades, 60 achievements, a codex.
+- Controls: keyboard, controller, Steam Deck, touch screen.
+- Status: not released yet. Sign up on the website for one email at launch.
+- Privacy: the game collects no personal data; the website sets no cookies.
+- Contact and press: info@deepshiitake.com
+
+## Pages
+
+- [Home](https://www.deepshiitake.com/)
+- [Privacy policy](https://www.deepshiitake.com/privacy.html)
+- [Legal notice](https://www.deepshiitake.com/legal.html)

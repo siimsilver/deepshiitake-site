@@ -1,0 +1,12 @@
+{
+  "name": "Deep Shiitake",
+  "short_name": "Deep Shiitake",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "background_color": "#0d1409",
+  "theme_color": "#0d1409",
+  "display": "standalone",
+  "start_url": "/"
+}
